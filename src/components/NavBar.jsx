@@ -9,8 +9,8 @@ function NavBar() {
   const [activeLink, setActiveLink] = useState("#home");
   // Navigation links
   const navLinks = [
-    { href: "#home", label: "Product" },
-    { href: "#about", label: "Solutions" },
+    { href: "#product", label: "Product" },
+    { href: "#solutions", label: "Solutions" },
     { href: "#services", label: "Integrations" },
     { href: "#testimonials", label: "Customers" },
   ];
@@ -21,11 +21,14 @@ function NavBar() {
       initial="hidden"
       whileInView="show"
       viewport={{ once: true }}
-      className="fixed top-0 left-0 right-0 z-50 border-b shadow-sm bg-white/90 backdrop-blur-sm border-gray-100"
+      className="fixed top-0 left-0 right-0 z-50 
+           bg-black/60 backdrop-blur-xl 
+           border-b border-white/10 
+           shadow-[0_0_20px_rgba(34,211,238,0.1)]"
     >
       <div class="w-full container mx-auto flex items-center justify-between px-4 sm:px-6 lg:px-8 md:h-14 h-12">
         {/* logo sec */}
-        <div class="flex items-center gap-1 cursor-pointer">
+        <div className="flex items-center gap-1 cursor-pointer">
           <img
             src={logo}
             alt="logo"
@@ -51,11 +54,13 @@ function NavBar() {
               key={index}
               href={link.href}
               onClick={() => setActiveLink(link.href)}
-              className={`text-sm font-medium relative after:absolute after:bottom-0 after:left-0 after:h-0.5 after:w-0 
-                hover:after:w-full after:bg-blue-600 after:transition-all ${
-                  activeLink === link.href
-                    ? "text-blue-600 after:w-full "
-                    : "text-grey-600 hover:text-grey-900"
+              className={`text-sm font-medium relative transition-all duration-300
+  after:absolute after:bottom-0 after:left-0 after:h-0.5 after:w-0 
+  after:bg-cyan-400 after:transition-all after:duration-300
+  hover:after:w-full hover:text-cyan-400
+  ${activeLink === link.href
+                  ? "text-cyan-400 after:w-full drop-shadow-[0_0_6px_rgba(34,211,238,0.7)]"
+                  : "text-gray-300"
                 }`}
             >
               {link.label}
@@ -69,7 +74,7 @@ function NavBar() {
       </div>
       {/* mobile menu items */}
       {isMenuOpen && (
-        <div className="py-4 bg-white border-t md:hidden border-grey-100">
+        <div className="py-4 bg-black/80 backdrop-blur-xl border-t border-white/10 md:hidden">
           <div className="container px-4 mx-auto space-y-3">
             {navLinks.map((link, index) => (
               <a
@@ -78,11 +83,12 @@ function NavBar() {
                   setActiveLink(link.href);
                   setIsMenuOpen(false);
                 }}
-                className={`block text-sm font-medium  py-2 ${
-                  activeLink === link.href
-                    ? "text-blue-600"
-                    : "text-grey-600 hover:text-grey-900"
-                }`}
+                className={`block text-sm font-medium py-2 transition-all duration-300
+  ${activeLink === link.href
+                    ? "text-cyan-400 drop-shadow-[0_0_6px_rgba(34,211,238,0.7)]"
+                    : "text-gray-300 hover:text-cyan-400"
+                  }`}
+
                 href={link.href}
               >
                 {link.label}

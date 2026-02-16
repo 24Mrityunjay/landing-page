@@ -7,9 +7,12 @@ import { textVariant } from "../utils/motion";
 const Hero = () => {
   return (
 <section
-  id="home"
+  id="product"
   className="relative container flex flex-col items-center justify-between px-4 pb-6 mx-auto md:flex-row pt-24 bg-gradient-to-br from-[#0f172a] via-[#0b1120] to-black text-white"
 >
+  <div className="absolute bottom-0 left-0 w-full h-24 
+                bg-gradient-to-b from-transparent to-[#05080f]"></div>
+
 <div className="absolute inset-0 overflow-hidden">
   <div className="absolute w-[500px] h-[500px] bg-blue-600/20 blur-[120px] rounded-full top-[-100px] left-[-100px]" />
   <div className="absolute w-[400px] h-[400px] bg-purple-600/20 blur-[120px] rounded-full bottom-[-100px] right-[-100px]" />
