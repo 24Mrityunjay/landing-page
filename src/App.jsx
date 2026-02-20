@@ -1,9 +1,15 @@
 import CompanyLogo from "./components/CompanyLogo.jsx";
 import FeaturesSection from "./components/FeaturesSection.jsx";
+import Footer from "./components/Footer.jsx";
 import Hero from "./components/Hero.jsx";
+import MonitorSection from "./components/MonitorSection.jsx";
 import NavBar from "./components/NavBar.jsx";
+import NewsletterSection from "./components/NewsletterSection.jsx";
+import PricingSection from "./components/PricingSection.jsx";
 import PurposeSection from "./components/PurposeSection.jsx";
 import ScheduleSection from "./components/ScheduleSection.jsx";
+import ServicesSection from "./components/ServicesSection.jsx";
+import TestimonialSection from "./components/TestimonialSection.jsx";
 
 function App() {
   return (
@@ -21,6 +27,12 @@ function App() {
         <PurposeSection />
         <FeaturesSection />
         <ScheduleSection />
+        <MonitorSection />
+        <PricingSection />
+        <ServicesSection />
+        <TestimonialSection />
+        <NewsletterSection />
+        <Footer />
       </div>
     </main>
   );
